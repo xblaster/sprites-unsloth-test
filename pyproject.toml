@@ -1,0 +1,25 @@
+[project]
+name = "sprites"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "torch==2.5.1",
+    "torchvision==0.20.1",
+    "torchaudio==2.5.1",
+    "numpy",
+    "pillow",
+    # [cu124-torch251] = huggingface + bitsandbytes + xformers cu124/torch251 (Windows compatible)
+    "unsloth[cu124-torch251] @ git+https://github.com/unslothai/unsloth.git@2025-01",
+]
+
+# Tells uv to always resolve torch/torchvision/torchaudio from the PyTorch CUDA 12.4 index
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu124" }]
+torchvision = [{ index = "pytorch-cu124" }]
+torchaudio = [{ index = "pytorch-cu124" }]
+xformers = [{ index = "pytorch-cu124" }]
